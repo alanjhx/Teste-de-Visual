@@ -190,7 +190,29 @@ body.ano .gift i{background:repeating-linear-gradient(45deg,#26357e 0 16px,#1e2b
 .gift.open .tap{opacity:0}
 .prod .price b{display:inline-block}
 .prod.revealed .price b{animation:pop .6s .7s both}
+.prod.revealed.done .price b{animation:pop .35s both}
 @keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+/* modo de compra */
+.modes{display:flex;justify-content:center;margin:-10px auto 30px}
+.modes div{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px}
+.modes button{border:0;background:none;color:var(--muted);padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:800;font-size:15px;min-height:44px}
+.modes button[aria-pressed=true]{background:var(--gold);color:#0b2a1f}
+.modes em{font-style:normal;font-size:12px;background:var(--accent);color:var(--on-accent);border-radius:6px;padding:1px 6px;margin-left:6px}
+.modenote{text-align:center;color:var(--muted);font-size:14px;margin:-18px auto 30px;max-width:56ch;min-height:1.5em}
+.per{font-size:15px;color:var(--muted);font-weight:600}
+/* temas */
+.temas{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+.tema{flex:0 0 min(260px,78vw);scroll-snap-align:start;position:relative;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;border:2px solid var(--line);cursor:pointer;background:#000 center/cover;color:#fff;text-align:left;padding:0;display:flex;align-items:flex-end}
+.tema::before{content:"";position:absolute;inset:0;background:var(--tint,transparent)}
+.tema::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.15) 60%)}
+.tema .tx{position:relative;z-index:1;padding:18px}
+.tema h3{font-size:22px;margin-bottom:6px}
+.tema p{font-size:14px;color:#e4e9e6;line-height:1.4}
+.tema .min{position:absolute;top:12px;left:12px;z-index:1;font-size:12px;font-weight:800;background:rgba(0,0,0,.55);border-radius:8px;padding:3px 9px}
+.tema[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,193,78,.35)}
+.tema[aria-pressed=true] .min{background:var(--gold);color:#0b2a1f}
+.tnav{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.tnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:18px}
 /* faixa da oficina */
 .oficina{position:relative;min-height:clamp(360px,52vw,560px);display:flex;align-items:flex-end;background:url(oficina.jpg) center 30%/cover;padding:0}
 .oficina::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,20,14,.92) 0%,rgba(8,20,14,.55) 45%,rgba(8,20,14,0) 75%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
@@ -317,11 +339,17 @@ body.ano .gift i{background:repeating-linear-gradient(45deg,#26357e 0 16px,#1e2b
 <section id="precos">
   <div class="wrap">
     <h2 class="h2">Preço de presente, não de shopping</h2>
-    <p class="lede">Pagamento único. Sem mensalidade e sem cadastro complicado.</p>
+    <p class="lede">Escolha pagar uma vez ou garantir o desconto de todo Natal.</p>
+    <div class="modes"><div role="group" aria-label="Forma de compra">
+      <button type="button" data-mode="unica" aria-pressed="true">Compra única</button>
+      <button type="button" data-mode="anual" aria-pressed="false">Assinatura anual<em>-25%</em></button>
+    </div></div>
+    <p class="modenote" id="modenote"></p>
     <div class="prods" id="prods"></div>
     <div class="extras">
       <span><b>Irmãos no mesmo vídeo:</b> +R$ 9,90</span>
       <span><b>Entrega expressa (15 min):</b> +R$ 4,90</span>
+      <span><b>Recado seu lido pelo Papai Noel:</b> +R$ 9,90</span>
       <span><b>Garantia:</b> refazemos ou devolvemos em até 7 dias</span>
     </div>
   </div>
@@ -330,12 +358,22 @@ body.ano .gift i{background:repeating-linear-gradient(45deg,#26357e 0 16px,#1e2b
 <section id="comparar">
   <div class="wrap" style="max-width:820px">
     <h2 class="h2">Compare com o mercado</h2>
-    <p class="lede">A mesma emoção pela metade do preço, e com Ano Novo incluído.</p>
+    <p class="lede">Metade do preço do líder do mercado, com Ano Novo e ligação no combo.</p>
     <table class="cmp">
-      <thead><tr><th>O que você leva</th><th class="n">Outros sites</th><th class="n">Mensagem Feliz</th></tr></thead>
+      <thead><tr><th>O que você leva</th><th class="n">Líder do mercado</th><th class="n">Mensagem Feliz</th></tr></thead>
       <tbody id="cmp"></tbody>
     </table>
-    <p class="src">Referência: preços públicos de um site concorrente em dezembro de 2026.</p>
+    <p class="src">Referência: preços de tabela publicados pelo maior site de vídeos do Papai Noel do Brasil em 10/12/2026, sem cupom.</p>
+  </div>
+</section>
+
+<section id="temas">
+  <div class="wrap">
+    <h2 class="h2">Escolha o cenário do vídeo</h2>
+    <p class="lede">Cada tema muda o que o Papai Noel está fazendo e o que ele conta para a criança.</p>
+    <div class="temas" id="temasList"></div>
+    <div class="tnav"><button type="button" id="tPrev" aria-label="Tema anterior">‹</button><button type="button" id="tNext" aria-label="Próximo tema">›</button></div>
+    <p class="src">Imagens ilustrativas dos cenários.</p>
   </div>
 </section>
 
@@ -359,6 +397,12 @@ body.ano .gift i{background:repeating-linear-gradient(45deg,#26357e 0 16px,#1e2b
         <div class="photos" id="photos"></div>
         <input type="file" id="file" accept="image/*" hidden>
         <div class="hint">As fotos aparecem dentro do vídeo. Nesta prévia elas ficam só no seu aparelho.</div>
+
+        <label>Cenário</label>
+        <div class="chips" data-group="tema" id="temaChips"></div>
+
+        <label for="recado">Recado seu, lido pelo Papai Noel <span style="font-weight:600;color:var(--muted)">(opcional, +R$ 9,90)</span></label>
+        <textarea id="recado" maxlength="120" placeholder="Ex.: a mamãe e o papai têm muito orgulho de você"></textarea>
 
         <label>Tom da mensagem</label>
         <div class="chips" data-group="tom">
@@ -431,17 +475,26 @@ const T = {
   ano:{kicker:'Réveillon 2027', h1:'O Papai Noel deseja Feliz Ano Novo para a sua família', lead:'Antes de sair de férias, ele grava uma mensagem de Ano Novo com o nome e as fotos de quem você ama.', cta:'Criar vídeo de Ano Novo', build:'Monte o vídeo de Ano Novo'}
 };
 const PRODS = [
-  {id:'video', nome:'Vídeo do Papai Noel', desc:'O clássico, pronto em até 1 hora', preco:24.90, de:49.90, itens:['Nome, idade e presente falados','Até 3 fotos no vídeo','Natal ou Ano Novo','Download em HD + link para o WhatsApp']},
-  {id:'combo', nome:'Combo Mágico', desc:'Vídeo de Natal + vídeo de Ano Novo + ligação', preco:39.90, de:99.80, best:true, itens:['Tudo do vídeo, nas duas datas','Ligação de até 5 minutos','O Papai Noel já sabe o nome e o presente','Entrega expressa incluída']},
-  {id:'ligacao', nome:'Ligação do Papai Noel', desc:'Conversa ao vivo, por voz', preco:19.90, de:null, itens:['Até 5 minutos de conversa','Você escolhe o dia e o horário','Ele chama a criança pelo nome','Seguro para crianças']}
+  {id:'video', nome:'Vídeo do Papai Noel', desc:'O clássico, pronto em até 1 hora', preco:24.90, anual:18.90, de:49.99, itens:['Nome, idade e presente falados','Até 3 fotos no vídeo','Natal ou Ano Novo','Download em HD + link para o WhatsApp']},
+  {id:'combo', nome:'Combo Mágico', desc:'Vídeo de Natal + vídeo de Ano Novo + ligação', preco:39.90, anual:29.90, de:119.98, best:true, itens:['Tudo do vídeo, nas duas datas','Ligação de até 5 minutos','O Papai Noel já sabe o nome e o presente','Entrega expressa incluída']},
+  {id:'ligacao', nome:'Ligação do Papai Noel', desc:'Conversa ao vivo, por voz', preco:19.90, anual:14.90, de:null, itens:['Até 5 minutos de conversa','Você escolhe o dia e o horário','Ele chama a criança pelo nome','Seguro para crianças']}
 ];
 const CMP = [
-  ['1 vídeo personalizado', 'R$ 49,90', 'R$ 24,90'],
-  ['Irmãos no mesmo vídeo', 'R$ 59,90', 'R$ 34,80'],
-  ['Entrega expressa', '+R$ 9,90', '+R$ 4,90'],
-  ['Vídeo de Ano Novo', 'não oferece', 'no combo'],
-  ['Ligação com o Papai Noel', 'não oferece', 'no combo']
+  ['1 vídeo personalizado', 'R$ 49,99', 'R$ 24,90'],
+  ['Vídeo para irmãos', 'R$ 59,99', 'R$ 34,80'],
+  ['Na assinatura anual, por vídeo', 'R$ 29,99', 'R$ 18,90'],
+  ['Ligação do Papai Noel', '+R$ 20,00', 'no combo'],
+  ['Recado seu no vídeo', '+R$ 20,00', '+R$ 9,90'],
+  ['Vídeo de Ano Novo', 'não oferece', 'no combo']
 ];
+const TEMAS = [
+  {id:'oficina', nome:'Oficina dos Duendes', min:'Mais pedido', desc:'O Papai Noel mostra os duendes montando o presente da criança.', img:'oficina.jpg', pos:'22% 40%'},
+  {id:'treno', nome:'O Trenó Mágico', min:'Novo', desc:'Ele prepara as renas e confere a rota até a sua casa.', img:'oficina.jpg', pos:'92% 30%', tint:'rgba(20,40,110,.35)'},
+  {id:'carta', nome:'A Cartinha', min:'Emocionante', desc:'Ele lê a cartinha da criança em voz alta, com o nome dela.', img:'papai-noel.jpg', pos:'center 25%'},
+  {id:'ano', nome:'Feliz Ano Novo', min:'Réveillon', desc:'Antes de sair de férias, ele deseja um 2027 incrível.', img:'oficina.jpg', pos:'60% 30%', tint:'rgba(11,18,60,.5)', occ:'ano'},
+  {id:'adultos', nome:'Para adultos e clientes', min:'Divertido', desc:'Um recado bem-humorado para a família, a equipe ou os clientes.', img:'papai-noel.jpg', pos:'center 70%', tint:'rgba(90,20,20,.35)'}
+];
+const NOTA = {unica:'Pagamento único por Pix ou cartão. Sem mensalidade.', anual:'Cobrado uma vez por ano. Avisamos antes de renovar no próximo Natal e você cancela quando quiser.'};
 
 $('prods').innerHTML = PRODS.map(p => `
   <div class="card prod${p.best ? ' best' : ''}">
@@ -450,15 +503,27 @@ $('prods').innerHTML = PRODS.map(p => `
       <svg class="bow" viewBox="0 0 120 80" aria-hidden="true"><path d="M60 40C40 10 8 8 12 30s30 18 48 10z" fill="#f2c14e"/><path d="M60 40C80 10 112 8 108 30s-30 18-48 10z" fill="#f2c14e"/><path d="M60 40C46 22 26 20 26 30s18 10 34 10zM60 40C74 22 94 20 94 30s-18 10-34 10z" fill="#c9922a" opacity=".55"/><path d="M56 42l-14 36 10-4 6 6zM64 42l14 36-10-4-6 6z" fill="#e0a92e"/><circle cx="60" cy="40" r="9" fill="#f7d37a"/></svg>
       <span class="tap">Toque para abrir</span></button>
     <h3>${p.nome}</h3><p class="desc">${p.desc}</p>
-    <div class="price"><b>${brl(p.preco)}</b>${p.de ? `<s>${brl(p.de)}</s>` : ''}</div>
-    <div class="save">${p.de ? 'Economia de ' + brl(p.de - p.preco) : '&nbsp;'}</div>
+    <div class="price" data-p="${p.id}"></div>
+    <div class="save" data-s="${p.id}"></div>
     <ul>${p.itens.map(i => `<li>${i}</li>`).join('')}</ul>
     <button class="btn${p.best ? '' : ' ghost'}" data-buy="${p.id}">${p.best ? 'Quero o combo' : 'Escolher'}</button>
   </div>`).join('');
+let modo = 'unica';
+const precos = () => {
+  PRODS.forEach(p => {
+    const v = modo === 'anual' ? p.anual : p.preco;
+    document.querySelector(`[data-p="${p.id}"]`).innerHTML = `<b>${brl(v)}</b>${modo === 'anual' ? '<span class="per">/ano</span>' : ''}${p.de ? `<s>${brl(p.de)}</s>` : ''}`;
+    document.querySelector(`[data-s="${p.id}"]`).innerHTML = p.de ? 'Economia de ' + brl(p.de - v) : (modo === 'anual' ? 'Economia de ' + brl(p.preco - v) : '&nbsp;');
+  });
+  $('modenote').textContent = NOTA[modo];
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === modo));
+};
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { modo = b.dataset.mode; precos(); });
+precos();
 $('cmp').innerHTML = CMP.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n us">${r[2]}</td></tr>`).join('');
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const abrir = g => { if (g.classList.contains('open')) return; g.classList.add('open'); g.closest('.prod').classList.add('revealed'); };
+const abrir = g => { if (g.classList.contains('open')) return; g.classList.add('open'); const c = g.closest('.prod'); c.classList.add('revealed'); setTimeout(() => c.classList.add('done'), 1400); };
 document.querySelectorAll('.gift').forEach(g => g.addEventListener('click', () => abrir(g)));
 if (RM || !('IntersectionObserver' in window)) document.querySelectorAll('.gift').forEach(abrir);
 else {
@@ -471,7 +536,26 @@ else {
   document.querySelectorAll('.gift').forEach(g => giftObs.observe(g));
 }
 
-const st = {occ:'natal', tom:'emocao', fotos:[]};
+const st = {occ:'natal', tom:'emocao', tema:'oficina', fotos:[]};
+$('temasList').innerHTML = TEMAS.map(t => `<button type="button" class="tema" data-tema="${t.id}" aria-pressed="${t.id === 'oficina'}" style="background-image:url(${t.img});background-position:${t.pos};${t.tint ? `--tint:${t.tint}` : ''}"><span class="min">${t.min}</span><span class="tx"><h3>${t.nome}</h3><p>${t.desc}</p></span></button>`).join('');
+$('temaChips').innerHTML = TEMAS.filter(t => !t.occ).map(t => `<button type="button" data-v="${t.id}" aria-pressed="${t.id === 'oficina'}">${t.nome}</button>`).join('');
+const marcaTema = id => {
+  document.querySelectorAll('.tema').forEach(b => b.setAttribute('aria-pressed', b.dataset.tema === id || (id === 'ano-card' && b.dataset.tema === 'ano')));
+  document.querySelectorAll('#temaChips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.tema));
+};
+$('temasList').addEventListener('click', e => {
+  const b = e.target.closest('.tema'); if (!b) return;
+  const t = TEMAS.find(x => x.id === b.dataset.tema);
+  if (t.occ){ setOcc('ano'); marcaTema('ano-card'); }
+  else { st.tema = t.id; if (st.occ !== 'natal') setOcc('natal'); marcaTema(t.id); render(); }
+  $('criar').scrollIntoView({behavior: RM ? 'auto' : 'smooth'});
+});
+const passo = d => $('temasList').scrollBy({left: d * ($('temasList').firstElementChild.offsetWidth + 16), behavior: RM ? 'auto' : 'smooth'});
+$('tPrev').onclick = () => passo(-1); $('tNext').onclick = () => passo(1);
+const CENA = {
+  natal:{oficina:'Estou aqui na oficina, e os duendes estão a todo vapor!', treno:'Estou terminando de preparar o trenó e as renas para a grande noite!', carta:'Acabei de ler a sua cartinha, e ela está guardadinha aqui comigo!', adultos:'Pois é, o Papai Noel também manda recado para gente grande!'},
+  ano:{oficina:'A oficina já fechou para as férias, mas eu não ia esquecer de você!', treno:'Dei uma última volta de trenó só para te desejar um ótimo ano!', carta:'Guardei a sua cartinha de Natal e reli hoje com muito carinho!', adultos:'Até gente grande merece um recado do Papai Noel na virada!'}
+};
 const F = {
   natal:{
     abre:{emocao:'Ho, ho, ho! Olá, {N}!', divertido:'Ho, ho, ho! Ei, {N}, sou eu mesmo, o Papai Noel!', fe:'Ho, ho, ho! Que a paz esteja com você, {N}!'},
@@ -495,7 +579,11 @@ function linhas(){
   const E = esc(elogio()), P = esc(val('presente') || 'uma surpresa');
   const f = F[st.occ];
   const m = s => s.replaceAll('{N}', `<mark>${N}</mark>`).replaceAll('{S}', `<mark>${S}</mark>`).replaceAll('{I}', `<mark>${I}</mark>`).replaceAll('{E}', E).replaceAll('{P}', `<mark>${P}</mark>`);
-  return [f.abre[st.tom], f.meio, f.pres, f.fim[st.tom]].map(m);
+  const R = esc(val('recado'));
+  const L = [f.abre[st.tom] + ' ' + CENA[st.occ][st.tema], f.meio, f.pres];
+  if (R) L.push(`E eu tenho um recado especial de {S} para você: “${R}”`);
+  L.push(f.fim[st.tom]);
+  return L.map(m);
 }
 function render(){
   const L = linhas();
@@ -567,13 +655,16 @@ function setOcc(o){
   document.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.occ === o));
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = T[o][el.dataset.t]);
   history.replaceState(null, '', o === 'ano' ? '#ano-novo' : '#natal');
+  if (typeof marcaTema === 'function') marcaTema(o === 'ano' ? 'ano-card' : st.tema);
   render();
 }
 document.querySelectorAll('.switch button').forEach(b => b.onclick = () => setOcc(b.dataset.occ));
 document.querySelectorAll('.chips').forEach(g => g.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  st[g.dataset.group] = b.dataset.v; render();
+  st[g.dataset.group] = b.dataset.v;
+  if (g.dataset.group === 'tema') marcaTema(b.dataset.v);
+  render();
 }));
 $('form').addEventListener('input', render);
 $('form').addEventListener('submit', e => e.preventDefault());
@@ -583,7 +674,7 @@ $('dlgOk').onclick = () => dlg.close();
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-buy]'); if (!b) return;
   const p = PRODS.find(x => x.id === b.dataset.buy);
-  $('dlgT').textContent = `${p.nome}: ${brl(p.preco)}`;
+  $('dlgT').textContent = `${p.nome}: ${brl(modo === 'anual' ? p.anual : p.preco)}${modo === 'anual' ? ' por ano' : ''}`;
   $('dlgP').textContent = 'Este é um protótipo. O próximo passo é ligar o Pix e a geração do vídeo. Por enquanto, nenhum pagamento é feito.';
   dlg.showModal();
 });
@@ -593,7 +684,7 @@ setOcc(location.hash === '#ano-novo' ? 'ano' : 'natal');
 
 /* trenó: voa entre as seções conforme a rolagem */
 const sl = $('sleigh');
-const WP = [['exemplo', 0, .06, .16], ['exemplo', .55, .6, .1], ['como', 0, .12, .28], ['precos', 0, .78, .14], ['comparar', 0, .18, .22], ['criar', 0, .8, .12], ['ligacao', 0, .1, .2], ['duvidas', 0, .82, .3]];
+const WP = [['exemplo', 0, .06, .16], ['exemplo', .55, .6, .1], ['como', 0, .12, .28], ['precos', 0, .78, .14], ['comparar', 0, .18, .22], ['temas', 0, .6, .14], ['criar', 0, .8, .12], ['ligacao', 0, .1, .2], ['duvidas', 0, .82, .3]];
 const sled = {x: innerWidth * .06, y: innerHeight * .16, vx: 0, dir: 1, t: 0};
 const alvo = () => {
   const yRef = scrollY + innerHeight * .35;

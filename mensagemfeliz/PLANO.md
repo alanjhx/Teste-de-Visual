@@ -26,6 +26,25 @@ Assinatura mensal **não combina** com produto sazonal: a pessoa usa em dezembro
 
 Preços públicos de um concorrente (papainoelchegou.com): **R$ 49,90** por vídeo, **R$ 59,90** para 2 ou 3 crianças no mesmo vídeo, **+R$ 9,90** pela entrega expressa (15 min), garantia de 7 dias e pagamento só por Pix. As ligações com o Papai Noel que achei eram **gratuitas** (campanhas de marcas). Por isso, a ligação funciona melhor como parte do combo do que vendida sozinha e cara. O preço da Elfisanta não aparece nas buscas: confira no site.
 
+### Líder do mercado: Elfi (elfisanta.com.br), lido em 10/12/2026
+
+- Vídeo individual R$ 49,99 e para grupo R$ 59,99 (com 20% de cupom até 10/12: R$ 39,99 e R$ 47,99).
+- **Assinatura anual com 40% de desconto**: R$ 29,99 e R$ 35,99. Renova sozinha no Natal seguinte, avisa antes e pode ser cancelada.
+- Extras de R$ 20 cada: Ligação do Papai Noel no fim do vídeo e recado escrito pelos pais.
+- Vídeos de 7 a 10 min, até 4K, com ator, em até 2 h por e-mail; catálogo de temas (Rudolf, Trenó mágico, Cozinha, Fábrica de presentes, Para adultos); reembolso em até 180 dias.
+- O nome é escolhido de uma **lista pré-gravada**: o vídeo já existe e só se encaixam nome e fotos.
+
+### Assinatura anual (versão 4 da página)
+
+Seguindo a Elfi: cobra **uma vez por ano**, avisa antes de renovar no próximo Natal, cancela quando quiser. Isso resolve o problema de chargeback da mensalidade e cria receita recorrente.
+
+| Produto | Compra única | Assinatura anual |
+|---|---|---|
+| Vídeo | R$ 24,90 | R$ 18,90/ano |
+| Combo Mágico | R$ 39,90 | R$ 29,90/ano |
+| Ligação | R$ 19,90 | R$ 14,90/ano |
+| Extra: recado seu lido pelo Papai Noel | +R$ 9,90 | +R$ 9,90 |
+
 ### Nossos preços (versão 2 da página)
 
 | Produto | Nosso preço | Mercado | Custo estimado* | Sobra antes do anúncio |
