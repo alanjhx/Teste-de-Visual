@@ -1,0 +1,14 @@
+{
+  "name": "Mensagem Feliz — Vídeos do Papai Noel",
+  "short_name": "Mensagem Feliz",
+  "description": "Vídeos personalizados do Papai Noel para Natal e Ano Novo, com o nome de quem você ama.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b2a1f",
+  "theme_color": "#0b2a1f",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
