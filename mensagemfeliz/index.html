@@ -104,7 +104,7 @@ section{padding:clamp(44px,6vw,72px) 0}
 .prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
 .prod{display:flex;flex-direction:column;position:relative}
 .prod.best{border:2px solid var(--gold)}
-.prod .flag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:#0b2a1f;font-size:13px;font-weight:800;padding:3px 14px;border-radius:999px;white-space:nowrap}
+.prod .flag{z-index:4;position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:#0b2a1f;font-size:13px;font-weight:800;padding:3px 14px;border-radius:999px;white-space:nowrap}
 .prod h3{font-size:23px}
 .prod .desc{color:var(--muted);font-size:15px;margin-top:4px}
 .price{display:flex;align-items:baseline;gap:10px;margin:14px 0 2px;white-space:nowrap}
@@ -165,13 +165,73 @@ dialog{border:0;border-radius:var(--r);background:var(--card);color:var(--ink);m
 dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog h3{font-size:24px;margin-bottom:8px}dialog p{color:var(--muted);margin-bottom:18px}dialog .btn{width:100%}
 
+/* trenó que acompanha a rolagem */
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#sleigh{position:absolute;left:0;top:0;width:200px;pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+#sleigh svg{display:block;width:100%;height:auto}
+#sleigh .leg{transform-box:fill-box;transform-origin:top center;animation:gallop .45s ease-in-out infinite alternate}
+#sleigh .leg.b{animation-delay:-.22s}
+@keyframes gallop{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+/* presentes que se abrem no preço */
+.gift{position:absolute;inset:0;border:0;border-radius:inherit;background:none;cursor:pointer;z-index:3;padding:0;display:block;overflow:hidden}
+.gift i{position:absolute;top:0;bottom:0;width:50%;transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .9s;background:repeating-linear-gradient(45deg,#c81d2e 0 16px,#b0172a 16px 32px)}
+.prod.best .gift i{background:repeating-linear-gradient(45deg,#1d6b4a 0 16px,#175a3e 16px 32px)}
+body.ano .gift i{background:repeating-linear-gradient(45deg,#26357e 0 16px,#1e2b6a 16px 32px)}
+.gift .gl{left:0;border-radius:20px 0 0 20px}.gift .gr{right:0;border-radius:0 20px 20px 0}
+.gift i::after{content:"";position:absolute;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#e0a92e,#f7d37a,#e0a92e)}
+.gift .gl::after{right:0}.gift .gr::after{left:0}
+.gift i::before{content:"";position:absolute;left:0;right:0;top:34%;height:22px;background:linear-gradient(#e0a92e,#f7d37a,#e0a92e)}
+.gift .bow{position:absolute;left:50%;top:34%;width:120px;transform:translate(-50%,-42%);transition:transform .7s cubic-bezier(.5,-.4,.3,1.4),opacity .5s;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.gift .tap{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-weight:800;color:#fff;font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,.6);transition:opacity .3s}
+.gift.open{pointer-events:none}
+.gift.open .bow{transform:translate(-50%,-42%) scale(1.6) rotate(-25deg);opacity:0}
+.gift.open .gl{transform:translateX(-102%);transition-delay:.25s}
+.gift.open .gr{transform:translateX(102%);transition-delay:.25s}
+.gift.open .tap{opacity:0}
+.prod .price b{display:inline-block}
+.prod.revealed .price b{animation:pop .6s .7s both}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+/* faixa da oficina */
+.oficina{position:relative;min-height:clamp(360px,52vw,560px);display:flex;align-items:flex-end;background:url(oficina.jpg) center 30%/cover;padding:0}
+.oficina::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,20,14,.92) 0%,rgba(8,20,14,.55) 45%,rgba(8,20,14,0) 75%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+.oficina .wrap{position:relative;width:100%;padding-block:48px}
+.of-txt{max-width:440px}
+.of-txt h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:12px}
+.of-txt p{color:#e6efe9;font-size:17px}
+@media (max-width:600px){.oficina{min-height:600px;background-position:58% top;background-size:auto 72%;background-repeat:no-repeat}.oficina::before{background:linear-gradient(0deg,var(--bg) 42%,rgba(11,42,31,.6) 58%,transparent 75%)}}
+/* foto real no vídeo de exemplo */
+.real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translateY(-2%)}}
+.hasreal .santa,.hasreal .yr{display:none!important}
 @media (max-width:900px){nav{display:none}.hero,.builder,.call{grid-template-columns:minmax(0,1fr)}.side{position:static}.prods,.steps{grid-template-columns:minmax(0,1fr)}.prods{gap:26px}}
 @media (max-width:600px){.hero{padding-top:28px;gap:30px;text-align:left}.logo{font-size:17px}.switch button{padding:8px 10px}.sticky{display:block}.cmp th,.cmp td{padding:11px 10px;font-size:14px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:600px){#sleigh{width:120px}.hero{padding-top:72px!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#sky{display:none}}
 </style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="sky" aria-hidden="true"><div id="sleigh"><svg viewBox="0 0 280 100">
+  <path d="M96 66 C130 52 160 50 196 52 M96 70 C140 62 190 62 236 50" stroke="#f2c14e" stroke-width="1.6" fill="none" opacity=".9"/>
+  <g fill="#8a5a33">
+    <ellipse cx="196" cy="58" rx="20" ry="9"/><path d="M212 54l10-12 6 3-8 13z"/><circle cx="226" cy="42" r="6"/>
+    <rect class="leg" x="182" y="63" width="3.2" height="16" rx="1.6"/><rect class="leg b" x="190" y="63" width="3.2" height="16" rx="1.6"/>
+    <rect class="leg" x="202" y="63" width="3.2" height="16" rx="1.6"/><rect class="leg b" x="209" y="63" width="3.2" height="16" rx="1.6"/>
+    <ellipse cx="242" cy="54" rx="18" ry="8.5"/><path d="M256 50l9-11 6 3-7 12z"/><circle cx="270" cy="38" r="5.6"/>
+    <rect class="leg b" x="229" y="58" width="3" height="15" rx="1.5"/><rect class="leg" x="236" y="58" width="3" height="15" rx="1.5"/>
+    <rect class="leg b" x="247" y="58" width="3" height="15" rx="1.5"/><rect class="leg" x="253" y="58" width="3" height="15" rx="1.5"/>
+  </g>
+  <path d="M224 36q-4-12-12-14m14 13q2-12 10-15m30 6q-4-11-11-13m13 12q2-11 9-14" stroke="#6b4423" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <circle cx="276" cy="40" r="3.4" fill="#ff3b3b"/>
+  <circle cx="52" cy="34" r="15" fill="#7a5230"/><circle cx="46" cy="30" r="4" fill="#f2c14e"/>
+  <circle cx="74" cy="40" r="13" fill="#d7263d"/><circle cx="76" cy="23" r="8" fill="#f4c7a6"/>
+  <path d="M68 22q6-16 18-4z" fill="#d7263d"/><circle cx="87" cy="18" r="3" fill="#fff"/>
+  <path d="M70 26q6 12 12 0z" fill="#fff"/>
+  <path d="M24 48h76q14 0 12 14l-2 8H34q-14 0-14-14z" fill="#c81d2e"/>
+  <path d="M24 48h76q14 0 12 14" stroke="#f2c14e" stroke-width="3" fill="none"/>
+  <path d="M14 82h96q16 0 22-14" stroke="#f2c14e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M44 70v12M92 70v12" stroke="#f2c14e" stroke-width="3"/>
+</svg></div></div>
 
 <header><div class="wrap">
   <a class="logo" href="#">Mensagem<b>Feliz</b></a>
@@ -201,8 +261,9 @@ dialog h3{font-size:24px;margin-bottom:8px}dialog p{color:var(--muted);margin-bo
   </div>
 
   <div class="player">
-    <div class="phone" id="phone">
+    <div class="phone hasreal" id="phone">
       <div class="scr">
+        <img class="real" src="papai-noel.jpg" alt="Papai Noel na oficina, com duendes trabalhando ao fundo">
         <span class="badge">Vídeo de exemplo</span>
         <div class="yr">2027</div>
         <svg class="santa" viewBox="0 0 200 220" aria-hidden="true">
@@ -230,11 +291,18 @@ dialog h3{font-size:24px;margin-bottom:8px}dialog p{color:var(--muted);margin-bo
         <button class="play" id="play" aria-label="Assistir ao vídeo de exemplo"><span><svg width="30" height="30" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button>
       </div>
     </div>
-    <p class="note">Prévia ilustrada. Ela muda quando você preenche o formulário abaixo.</p>
+    <p class="note">Nosso Papai Noel. A legenda muda quando você preenche o formulário abaixo; no vídeo final ele fala com voz e movimento.</p>
   </div>
 </div>
 
-<section>
+<section class="oficina" aria-label="A oficina do Papai Noel">
+  <div class="wrap"><div class="of-txt">
+    <h2>Gravado direto da oficina do Polo Norte</h2>
+    <p>Barba de verdade, duendes trabalhando ao fundo e a lareira acesa. Cada vídeo sai no mesmo cenário, com o nome de quem você ama.</p>
+  </div></div>
+</section>
+
+<section id="como">
   <div class="wrap">
     <h2 class="h2">Como funciona</h2>
     <p class="lede">Abre no navegador do celular, sem baixar app da loja. Leva uns 2 minutos.</p>
@@ -259,7 +327,7 @@ dialog h3{font-size:24px;margin-bottom:8px}dialog p{color:var(--muted);margin-bo
   </div>
 </section>
 
-<section>
+<section id="comparar">
   <div class="wrap" style="max-width:820px">
     <h2 class="h2">Compare com o mercado</h2>
     <p class="lede">A mesma emoção pela metade do preço, e com Ano Novo incluído.</p>
@@ -378,6 +446,9 @@ const CMP = [
 $('prods').innerHTML = PRODS.map(p => `
   <div class="card prod${p.best ? ' best' : ''}">
     ${p.best ? '<span class="flag">Mais escolhido</span>' : ''}
+    <button class="gift" type="button" aria-label="Abrir o presente e ver o preço de ${p.nome}"><i class="gl"></i><i class="gr"></i>
+      <svg class="bow" viewBox="0 0 120 80" aria-hidden="true"><path d="M60 40C40 10 8 8 12 30s30 18 48 10z" fill="#f2c14e"/><path d="M60 40C80 10 112 8 108 30s-30 18-48 10z" fill="#f2c14e"/><path d="M60 40C46 22 26 20 26 30s18 10 34 10zM60 40C74 22 94 20 94 30s-18 10-34 10z" fill="#c9922a" opacity=".55"/><path d="M56 42l-14 36 10-4 6 6zM64 42l14 36-10-4-6 6z" fill="#e0a92e"/><circle cx="60" cy="40" r="9" fill="#f7d37a"/></svg>
+      <span class="tap">Toque para abrir</span></button>
     <h3>${p.nome}</h3><p class="desc">${p.desc}</p>
     <div class="price"><b>${brl(p.preco)}</b>${p.de ? `<s>${brl(p.de)}</s>` : ''}</div>
     <div class="save">${p.de ? 'Economia de ' + brl(p.de - p.preco) : '&nbsp;'}</div>
@@ -385,6 +456,20 @@ $('prods').innerHTML = PRODS.map(p => `
     <button class="btn${p.best ? '' : ' ghost'}" data-buy="${p.id}">${p.best ? 'Quero o combo' : 'Escolher'}</button>
   </div>`).join('');
 $('cmp').innerHTML = CMP.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n us">${r[2]}</td></tr>`).join('');
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const abrir = g => { if (g.classList.contains('open')) return; g.classList.add('open'); g.closest('.prod').classList.add('revealed'); };
+document.querySelectorAll('.gift').forEach(g => g.addEventListener('click', () => abrir(g)));
+if (RM || !('IntersectionObserver' in window)) document.querySelectorAll('.gift').forEach(abrir);
+else {
+  const giftObs = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    giftObs.unobserve(e.target);
+    const i = [...document.querySelectorAll('.gift')].indexOf(e.target);
+    setTimeout(() => abrir(e.target), 600 + i * 450);
+  }), {threshold: .6});
+  document.querySelectorAll('.gift').forEach(g => giftObs.observe(g));
+}
 
 const st = {occ:'natal', tom:'emocao', fotos:[]};
 const F = {
@@ -506,6 +591,34 @@ document.addEventListener('click', e => {
 fotos();
 setOcc(location.hash === '#ano-novo' ? 'ano' : 'natal');
 
+/* trenó: voa entre as seções conforme a rolagem */
+const sl = $('sleigh');
+const WP = [['exemplo', 0, .06, .16], ['exemplo', .55, .6, .1], ['como', 0, .12, .28], ['precos', 0, .78, .14], ['comparar', 0, .18, .22], ['criar', 0, .8, .12], ['ligacao', 0, .1, .2], ['duvidas', 0, .82, .3]];
+const sled = {x: innerWidth * .06, y: innerHeight * .16, vx: 0, dir: 1, t: 0};
+const alvo = () => {
+  const yRef = scrollY + innerHeight * .35;
+  const pts = WP.map(([id, f, x, y]) => { const el = $(id); return el ? {at: el.offsetTop + el.offsetHeight * f, x, y} : null; }).filter(Boolean);
+  let a = pts[0], b = pts[0];
+  for (let i = 0; i < pts.length; i++){ if (pts[i].at <= yRef){ a = pts[i]; b = pts[i + 1] || pts[i]; } }
+  const k = b.at > a.at ? Math.min(1, Math.max(0, (yRef - a.at) / (b.at - a.at))) : 0;
+  const e = k * k * (3 - 2 * k);
+  const y = innerWidth < 600 ? 64 : (a.y + (b.y - a.y) * e) * innerHeight;
+  return {x: (a.x + (b.x - a.x) * e) * innerWidth, y};
+};
+const voar = () => {
+  const g = alvo(), w = sl.offsetWidth;
+  const nx = sled.x + (g.x - w / 2 - sled.x) * .06, ny = sled.y + (g.y - sled.y) * .06;
+  sled.vx = nx - sled.x; sled.t += .04;
+  if (Math.abs(sled.vx) > .4) sled.dir = sled.vx > 0 ? 1 : -1;
+  const vy = ny - sled.y;
+  sled.x = nx; sled.y = ny;
+  const bob = Math.sin(sled.t) * (innerWidth < 600 ? 3 : 6), tilt = Math.max(-14, Math.min(14, vy * 2.2));
+  sl.style.transform = `translate(${sled.x}px,${sled.y + bob}px) scaleX(${sled.dir}) rotate(${tilt}deg)`;
+  if (Math.abs(sled.vx) + Math.abs(vy) > .5 || Math.random() < .25)
+    D.push({x: sled.x + (sled.dir > 0 ? w * .08 : w * .92), y: sled.y + bob + w * .3, a: 1, r: Math.random() * 2.2 + .8, vy: Math.random() * .6});
+};
+const D = [];
+
 const cv = $('fx'), cx = cv.getContext('2d');
 let P = [];
 const size = () => { cv.width = innerWidth; cv.height = innerHeight; P = Array.from({length: Math.min(80, innerWidth / 14)}, () => ({x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 2.4 + .6, s: Math.random() * .6 + .3, h: Math.random() * 360})); };
@@ -517,9 +630,14 @@ const loop = () => {
     cx.fillStyle = st.occ === 'natal' ? 'rgba(255,255,255,.65)' : `hsla(${p.h},90%,70%,.8)`;
     cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill();
   }
+  voar();
+  for (let i = D.length - 1; i >= 0; i--){
+    const d = D[i]; d.a -= .018; d.y += d.vy; if (d.a <= 0){ D.splice(i, 1); continue; }
+    cx.fillStyle = `rgba(247,211,122,${d.a})`; cx.beginPath(); cx.arc(d.x, d.y, d.r, 0, 7); cx.fill();
+  }
   requestAnimationFrame(loop);
 };
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches){ addEventListener('resize', size); size(); loop(); }
+if (!RM){ addEventListener('resize', size); size(); loop(); }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
