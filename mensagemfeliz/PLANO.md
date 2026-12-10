@@ -22,15 +22,27 @@
 
 Assinatura mensal **não combina** com produto sazonal: a pessoa usa em dezembro, esquece e pede estorno em janeiro, o que gera chargeback e reclamação no Reclame Aqui. O que funciona melhor:
 
-| Pacote | Preço | Para quem |
-|---|---|---|
-| 1 vídeo | R$ 19,90 | impulso, testar |
-| **Família (5 vídeos, Natal + Ano Novo)** | **R$ 39,90** | âncora, onde fica a maior parte da receita |
-| Passe Temporada (até 06/jan, uso justo de 30 vídeos, logo da marca) | R$ 59,90 | pequenos negócios mandando para clientes |
+### Referência de mercado (dez/2026)
+
+Preços públicos de um concorrente (papainoelchegou.com): **R$ 49,90** por vídeo, **R$ 59,90** para 2 ou 3 crianças no mesmo vídeo, **+R$ 9,90** pela entrega expressa (15 min), garantia de 7 dias e pagamento só por Pix. As ligações com o Papai Noel que achei eram **gratuitas** (campanhas de marcas). Por isso, a ligação funciona melhor como parte do combo do que vendida sozinha e cara. O preço da Elfisanta não aparece nas buscas: confira no site.
+
+### Nossos preços (versão 2 da página)
+
+| Produto | Nosso preço | Mercado | Custo estimado* | Sobra antes do anúncio |
+|---|---|---|---|---|
+| Vídeo do Papai Noel | **R$ 24,90** | R$ 49,90 | ~R$ 5,60 | ~R$ 19 |
+| **Combo Mágico** (vídeo Natal + vídeo Ano Novo + ligação de 5 min) | **R$ 39,90** | R$ 99,80 só nos dois vídeos | ~R$ 14 | ~R$ 26 |
+| Ligação do Papai Noel (5 min) | R$ 19,90 | grátis em campanhas | ~R$ 2,70 | ~R$ 17 |
+| Extra: irmãos no mesmo vídeo | +R$ 9,90 | +R$ 10 | ~R$ 1 | |
+| Extra: entrega expressa | +R$ 4,90 | +R$ 9,90 | ~R$ 0 | |
+
+\*Estimativas que **precisam ser confirmadas com os primeiros testes**: voz (~R$ 0,30 por vídeo), vídeo com boca sincronizada por IA (~R$ 5 por vídeo de 40 s), ligação por voz com IA (~R$ 0,50 por minuto), taxa do Pix (~1%) e do cartão (~5%).
+
+**O maior custo vai ser o anúncio.** Se cada venda custar R$ 10 a R$ 15 em Meta Ads, o vídeo avulso ainda deixa uns R$ 5 a R$ 9 de lucro e o combo, uns R$ 11 a R$ 16. Por isso a página empurra o combo ("Mais escolhido"). Se o custo do vídeo vier acima de R$ 8, sobe o avulso para R$ 29,90; ainda fica 40% abaixo do mercado.
 
 - **Pix primeiro** (cai na hora, sem chargeback), cartão como segunda opção.
 - Gateways rápidos de ligar: **Mercado Pago**, **Asaas** ou **Stripe** (Stripe aceita Pix no Brasil).
-- Upsell depois do primeiro vídeo: "Mande também para a vovó por +R$ 9,90".
+- Upsell depois do primeiro vídeo: "Faça o de Ano Novo também por +R$ 14,90".
 - Se quiser recorrência de verdade, ela vem depois: um passe anual (Natal, Dia das Mães, aniversários etc.).
 
 ## 4. Geração do vídeo (o coração do produto)

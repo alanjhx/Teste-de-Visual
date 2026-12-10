@@ -3,380 +3,525 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vídeo do Papai Noel personalizado com o nome | Mensagem Feliz</title>
-<meta name="claude:search" content="Protótipo de app para criar vídeos personalizados do Papai Noel de Feliz Natal e Feliz Ano Novo. A pessoa digita o nome, o parentesco e o tom, e vê o roteiro do Papai Noel se montando ao vivo, com pacotes de preço e perguntas frequentes. Visual festivo verde e vermelho com neve, ou azul e dourado com confete. Parecido com uma landing page de cartão de Natal em vídeo.">
-<meta name="description" content="Crie em 1 minuto um vídeo do Papai Noel falando o nome de quem você ama. Mensagens personalizadas de Feliz Natal e Feliz Ano Novo para enviar no WhatsApp.">
+<title>Vídeo e ligação do Papai Noel com o nome do seu filho | Mensagem Feliz</title>
+<meta name="claude:search" content="Página de vendas de vídeos personalizados e ligações do Papai Noel para Natal e Ano Novo. A pessoa assiste a um vídeo de exemplo que muda com o nome, as fotos e o presente que ela preenche, compara os preços com o mercado e escolhe um pacote. Visual festivo verde e vermelho com neve, ou azul e dourado com confete, com um Papai Noel ilustrado que fala.">
+<meta name="description" content="O Papai Noel fala o nome do seu filho, mostra as fotos dele e conversa com ele por telefone. Vídeos de Natal e Ano Novo a partir de R$ 24,90, prontos em minutos para mandar no WhatsApp.">
 <meta name="theme-color" content="#0b2a1f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta property="og:title" content="Papai Noel mandou um vídeo com o seu nome 🎅">
-<meta property="og:description" content="Mensagens personalizadas de Natal e Ano Novo. Crie a sua em 1 minuto.">
+<meta property="og:title" content="O Papai Noel mandou um vídeo com o seu nome 🎅">
+<meta property="og:description" content="Vídeo personalizado + ligação do Papai Noel. Natal e Ano Novo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Como faço um vídeo do Papai Noel com o nome da pessoa?","acceptedAnswer":{"@type":"Answer","text":"Escolha Natal ou Ano Novo, digite o nome, o grau de parentesco e o tom da mensagem. O Papai Noel grava o vídeo falando o nome e você envia pelo WhatsApp."}},
-{"@type":"Question","name":"Quanto tempo demora para o vídeo ficar pronto?","acceptedAnswer":{"@type":"Answer","text":"Em média de 2 a 5 minutos. Você recebe o link no app e pode baixar ou compartilhar."}},
-{"@type":"Question","name":"Funciona no celular?","acceptedAnswer":{"@type":"Answer","text":"Sim. O Mensagem Feliz é um app que abre direto no navegador e pode ser instalado na tela inicial, sem loja de aplicativos."}}
+{"@type":"Question","name":"Como faço um vídeo do Papai Noel com o nome do meu filho?","acceptedAnswer":{"@type":"Answer","text":"Digite o nome, a idade, o presente que a criança pediu e envie até 3 fotos. O Papai Noel grava um vídeo falando o nome e mostrando as fotos, pronto para enviar no WhatsApp."}},
+{"@type":"Question","name":"Como funciona a ligação do Papai Noel?","acceptedAnswer":{"@type":"Answer","text":"No horário que você escolher, a criança conversa com o Papai Noel por voz durante até 5 minutos. Ele já sabe o nome, a idade e o presente que ela pediu."}},
+{"@type":"Question","name":"Quanto custa?","acceptedAnswer":{"@type":"Answer","text":"O vídeo custa R$ 24,90. O combo com vídeo de Natal, vídeo de Ano Novo e ligação custa R$ 39,90. Pagamento por Pix ou cartão."}}
 ]}
 </script>
 <style>
-:root{
-  --bg:#0b2a1f; --bg2:#103a2b; --card:#14432f; --ink:#fdf8ee; --muted:#b9cbbf;
-  --accent:#d7263d; --accent2:#f2c14e; --line:rgba(255,255,255,.12);
-  --radius:18px;
-}
-body.ano{ --bg:#0b1230; --bg2:#121c47; --card:#18245a; --muted:#b5bfe3; --accent:#f2c14e; --accent2:#ffffff; }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;transition:background .4s}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;font-weight:700}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-button,input,select,textarea{font:inherit}
-
-/* topo */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.logo{font-family:Georgia,serif;font-size:20px;font-weight:700;text-decoration:none}
-.logo span{color:var(--accent2)}
-.switch{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px}
-.switch button{border:0;background:none;color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px}
-.switch button[aria-pressed=true]{background:var(--accent);color:#fff}
-body.ano .switch button[aria-pressed=true]{color:#0b1230}
-
-/* neve / confete */
+/*
+VOICE  festive, warm, for parents in a hurry on a phone
+IDEA   a Christmas card that opens into a phone video: the sample video is the hero
+PICTURE an illustrated Santa who talks, with the child's photo on a polaroid
+COLOUR pine green field, sleigh red, ribbon gold; New Year: midnight blue + gold
+LAYOUT title + player side by side, stacked on phones; prices; builder; call; FAQ
+*/
+:root{--bg:#0b2a1f;--bg2:#0f3528;--card:#143f2f;--ink:#fdf8ee;--muted:#c3d3c8;--accent:#d7263d;--on-accent:#fff;--gold:#f2c14e;--line:rgba(255,255,255,.13);--r:20px;color-scheme:dark}
+body.ano{--bg:#0b1230;--bg2:#101a44;--card:#17235a;--muted:#bcc5e8;--accent:#f2c14e;--on-accent:#0b1230}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:16px/1.55 Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;transition:background .4s}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(4vw,16px)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:0}
-main,footer{position:relative;z-index:1}
+main,footer,header{position:relative;z-index:1}
 
-/* hero */
-.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent2);margin-bottom:14px}
-.hero h1{font-size:clamp(34px,5.4vw,58px);margin-bottom:16px}
-.hero h1 em{font-style:normal;color:var(--accent2)}
-.hero p{color:var(--muted);font-size:18px;max-width:34ch;margin-bottom:26px}
-.cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-weight:700;font-size:17px;cursor:pointer;text-decoration:none;box-shadow:0 10px 30px -10px var(--accent)}
-body.ano .cta{color:#0b1230}
-.cta:hover{filter:brightness(1.08)}
-.proof{margin-top:18px;font-size:14px;color:var(--muted)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.logo{font:800 20px Fraunces,serif;text-decoration:none;color:var(--ink);white-space:nowrap}
+.logo b{color:var(--gold)}
+nav{display:flex;gap:20px;font-weight:600;font-size:15px}
+nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--ink)}
+.switch{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px}
+.switch button{border:0;background:none;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:800;font-size:14px;min-height:40px}
+.switch button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
 
-/* celular demo */
-.phone{justify-self:center;width:min(300px,80vw);aspect-ratio:9/17;border-radius:38px;background:#000;padding:10px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 1px var(--line)}
-.screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#6b1d1d,#2a0b0b 70%)}
-body.ano .screen{background:radial-gradient(circle at 50% 30%,#2b3b8f,#070b22 70%)}
-.santa{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-size:120px;animation:bob 3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateX(-50%) translateY(-8px) rotate(-3deg)}}
-.caption{position:absolute;left:12px;right:12px;bottom:56px;background:rgba(0,0,0,.55);border-radius:14px;padding:12px 14px;font-size:15px;min-height:76px}
-.caption mark{background:none;color:var(--accent2);font-weight:700}
-.bar{position:absolute;left:16px;right:16px;bottom:24px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:#fff;animation:prog 6s linear infinite}
-@keyframes prog{to{width:100%}}
-.live{position:absolute;top:18px;left:16px;font-size:12px;background:var(--accent);color:#fff;border-radius:6px;padding:2px 8px;font-weight:700}
-body.ano .live{color:#0b1230}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:15px 26px;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none;min-height:50px;box-shadow:0 12px 30px -12px var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);box-shadow:none;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-/* seções */
-section{padding:56px 0}
-.sec-title{font-size:clamp(26px,3.6vw,38px);margin-bottom:10px;text-align:center}
-.sec-sub{color:var(--muted);text-align:center;margin:0 auto 34px;max-width:54ch}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.step .n{width:34px;height:34px;border-radius:50%;background:var(--accent2);color:var(--bg);display:grid;place-items:center;font-weight:800;margin-bottom:12px}
-.step h3{font-size:20px;margin-bottom:6px}
-.step p{color:var(--muted);font-size:15px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-block:48px 36px}
+.kicker{font-weight:800;color:var(--gold);margin-bottom:12px}
+.hero h1{font-size:clamp(34px,5vw,56px);margin-bottom:16px}
+.hero p.lead{color:var(--muted);font-size:18px;max-width:38ch;margin-bottom:24px}
+.checks{list-style:none;display:grid;gap:8px;margin-bottom:28px}
+.checks li{display:flex;gap:10px;align-items:start}
+.checks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3.5 3.5L15 7' fill='none' stroke='%230b2a1f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.from{color:var(--muted);font-size:15px}.from b{color:var(--ink);font-size:18px;white-space:nowrap}
 
-/* criador */
-.builder{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
-label:first-child{margin-top:0}
-input,select,textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--accent2);outline-offset:1px}
-textarea{resize:vertical;min-height:70px}
+.player{justify-self:center;width:min(330px,86vw)}
+.phone{position:relative;aspect-ratio:9/16;border-radius:34px;padding:9px;background:#050505;box-shadow:0 40px 80px -24px rgba(0,0,0,.8),0 0 0 1px var(--line)}
+.scr{position:relative;height:100%;border-radius:26px;overflow:hidden;background:radial-gradient(120% 80% at 50% 25%,#8a2a22,#3a0d0b 60%,#1b0605)}
+body.ano .scr{background:radial-gradient(120% 80% at 50% 25%,#34479e,#0e1640 60%,#060a1f)}
+.shade{position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(transparent,rgba(0,0,0,.5))}
+.santa{position:absolute;left:50%;top:13%;width:78%;transform:translateX(-50%)}
+.santa .mouth{transform-origin:100px 152px;transform:scaleY(.35)}
+.talk .santa .mouth{animation:talk .28s infinite alternate}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1.1)}}
+.santa .eyes{transform-origin:100px 104px;animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.yr{position:absolute;top:7%;width:100%;text-align:center;font:800 34px Fraunces,serif;color:var(--gold);display:none;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+body.ano .yr{display:block}
+.polar{position:absolute;right:7%;top:44%;width:40%;background:#fff;padding:6px 6px 20px;border-radius:4px;transform:rotate(6deg) scale(.6);opacity:0;transition:.5s;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.polar.on{opacity:1;transform:rotate(6deg) scale(1)}
+.polar .ph{aspect-ratio:1;background:#dfe7e2 center/cover;display:grid;place-items:center;color:#5b6b62;font-size:11px;font-weight:800;text-align:center}
+.polar small{position:absolute;bottom:3px;left:0;right:0;text-align:center;color:#333;font-size:11px;font-weight:800}
+.sub{position:absolute;left:10px;right:10px;bottom:46px;background:rgba(0,0,0,.62);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.4;min-height:66px}
+.sub mark{background:none;color:var(--gold);font-weight:800}
+.bar{position:absolute;left:14px;right:14px;bottom:24px;height:4px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff}
+.badge{position:absolute;top:14px;left:14px;font-size:12px;font-weight:800;background:rgba(0,0,0,.5);border-radius:8px;padding:3px 9px}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.2);border:0;cursor:pointer}
+.play span{width:76px;height:76px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.play svg{fill:var(--on-accent);margin-left:5px}
+.playing .play{display:none}
+.player .note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+
+section{padding:clamp(44px,6vw,72px) 0}
+.h2{font-size:clamp(28px,3.6vw,40px);text-align:center;margin-bottom:10px}
+.lede{color:var(--muted);text-align:center;max-width:58ch;margin:0 auto 34px;font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.step .n{font:800 34px Fraunces,serif;color:var(--gold);line-height:1;margin-bottom:10px}
+.step h3{font-size:21px;margin-bottom:6px}
+.step p{color:var(--muted)}
+
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.prod{display:flex;flex-direction:column;position:relative}
+.prod.best{border:2px solid var(--gold)}
+.prod .flag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:#0b2a1f;font-size:13px;font-weight:800;padding:3px 14px;border-radius:999px;white-space:nowrap}
+.prod h3{font-size:23px}
+.prod .desc{color:var(--muted);font-size:15px;margin-top:4px}
+.price{display:flex;align-items:baseline;gap:10px;margin:14px 0 2px;white-space:nowrap}
+.price b{font:800 40px Fraunces,serif}
+.price s{color:var(--muted)}
+.save{font-size:14px;font-weight:800;color:var(--gold)}
+.prod ul{list-style:none;margin:16px 0 22px;flex:1;display:grid;gap:7px;align-content:start}
+.prod li{padding-left:24px;position:relative;font-size:15px}
+.prod li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.extras{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:22px;color:var(--muted);font-size:15px}
+.extras b{color:var(--ink)}
+
+.cmp{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.cmp th,.cmp td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.cmp th{font-size:14px;color:var(--muted);font-weight:800}
+.cmp td.n,.cmp th.n{text-align:right;white-space:nowrap}
+.cmp td.us{color:var(--gold);font-weight:800}
+.cmp tr:last-child td{border-bottom:0}
+.src{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+
+.builder{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}
+label{display:block;font-weight:800;font-size:15px;margin:16px 0 6px}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.row label{margin-top:0}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;min-height:48px}
+textarea{resize:vertical;min-height:64px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px}
-.chips button[aria-pressed=true]{background:var(--accent2);color:var(--bg);border-color:var(--accent2);font-weight:700}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 15px;cursor:pointer;font-size:15px;min-height:44px}
+.chips button[aria-pressed=true]{background:var(--gold);color:#0b2a1f;border-color:var(--gold);font-weight:800}
 .hint{font-size:13px;color:var(--muted);margin-top:6px}
-.script{font-family:Georgia,serif;font-size:19px;line-height:1.6;white-space:pre-wrap}
-.script mark{background:none;color:var(--accent2);font-weight:700}
-.meta{display:flex;gap:16px;color:var(--muted);font-size:13px;margin:14px 0 18px}
-.panel .cta{width:100%;justify-content:center}
+.photos{display:flex;gap:10px;flex-wrap:wrap}
+.photos .slot{width:84px;height:84px;border-radius:12px;border:1.5px dashed var(--line);display:grid;place-items:center;background:var(--bg) center/cover;color:var(--muted);font-size:14px;font-weight:800;cursor:pointer;position:relative}
+.photos .slot.has{border-style:solid}
+.photos .slot button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);cursor:pointer;font-weight:800}
+.side{position:sticky;top:80px}
+.script{font:600 18px/1.6 Fraunces,serif;white-space:pre-wrap}
+.script mark{background:none;color:var(--gold)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:14px;margin:12px 0 16px}
+.side .btn{width:100%}
 
-/* planos */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
-.plan.best{border:2px solid var(--accent2);position:relative}
-.plan.best::before{content:"Mais escolhido";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent2);color:var(--bg);font-size:12px;font-weight:800;padding:3px 12px;border-radius:999px}
-.plan h3{font-size:22px}
-.price{font-size:38px;font-weight:800;margin:10px 0 2px}
-.price small{font-size:15px;font-weight:500;color:var(--muted)}
-.plan ul{list-style:none;margin:16px 0 22px;flex:1}
-.plan li{padding:6px 0;color:var(--muted);font-size:15px}
-.plan li::before{content:"✓ ";color:var(--accent2);font-weight:800}
-.plan .cta{justify-content:center;font-size:16px;padding:14px}
-.plan .ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.call{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.bubbles{display:grid;gap:10px}
+.bub{max-width:86%;padding:12px 16px;border-radius:18px;font-size:16px}
+.bub.s{background:var(--accent);color:var(--on-accent);border-bottom-left-radius:4px}
+.bub.k{background:var(--bg);border:1px solid var(--line);justify-self:end;border-bottom-right-radius:4px}
+.bub i{display:block;font-style:normal;font-size:12px;opacity:.75;font-weight:800}
+.safe{list-style:none;display:grid;gap:10px;margin-top:18px}
+.safe li{padding-left:26px;position:relative;color:var(--muted)}
+.safe li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
 
-/* faq */
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:600}
+summary{cursor:pointer;font-weight:800}
 details p{color:var(--muted);margin-top:10px}
-
-footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--muted);font-size:14px;text-align:center}
-
-/* barra fixa mobile */
+footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);font-size:14px;text-align:center}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
-.sticky .cta{width:100%;justify-content:center}
-
-/* modal */
-dialog{border:0;border-radius:var(--radius);background:var(--card);color:var(--ink);max-width:420px;width:92vw;padding:26px;margin:auto}
+.sticky .btn{width:100%}
+dialog{border:0;border-radius:var(--r);background:var(--card);color:var(--ink);max-width:440px;width:92vw;padding:26px;margin:auto}
 dialog::backdrop{background:rgba(0,0,0,.6)}
-dialog h3{font-size:24px;margin-bottom:8px}
-dialog p{color:var(--muted);margin-bottom:18px}
-dialog .cta{width:100%;justify-content:center}
+dialog h3{font-size:24px;margin-bottom:8px}dialog p{color:var(--muted);margin-bottom:18px}dialog .btn{width:100%}
 
-@media (max-width:820px){
-  .hero,.builder{grid-template-columns:1fr}
-  .hero{padding-top:32px;text-align:center}
-  .hero p{margin-left:auto;margin-right:auto}
-  .steps,.plans{grid-template-columns:1fr}
-  .sticky{display:block}
-  .logo{font-size:17px}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:900px){nav{display:none}.hero,.builder,.call{grid-template-columns:minmax(0,1fr)}.side{position:static}.prods,.steps{grid-template-columns:minmax(0,1fr)}.prods{gap:26px}}
+@media (max-width:600px){.hero{padding-top:28px;gap:30px;text-align:left}.logo{font-size:17px}.switch button{padding:8px 10px}.sticky{display:block}.cmp th,.cmp td{padding:11px 10px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
 
-<header>
-  <div class="wrap">
-    <a class="logo" href="#">Mensagem<span>Feliz</span></a>
-    <div class="switch" role="group" aria-label="Escolha a ocasião">
-      <button data-occ="natal" aria-pressed="true">🎄 Natal</button>
-      <button data-occ="ano" aria-pressed="false">🎆 Ano Novo</button>
-    </div>
+<header><div class="wrap">
+  <a class="logo" href="#">Mensagem<b>Feliz</b></a>
+  <nav><a href="#exemplo">Exemplo</a><a href="#precos">Preços</a><a href="#ligacao">Ligação</a><a href="#duvidas">Dúvidas</a></nav>
+  <div class="switch" role="group" aria-label="Ocasião">
+    <button data-occ="natal" aria-pressed="true">Natal</button>
+    <button data-occ="ano" aria-pressed="false">Ano Novo</button>
   </div>
-</header>
+</div></header>
 
 <main>
-  <div class="wrap hero">
-    <div>
-      <span class="tag" data-t="tag"></span>
-      <h1 data-t="h1"></h1>
-      <p data-t="sub"></p>
-      <a class="cta" href="#criar"><span data-t="cta"></span> →</a>
-      <div class="proof" data-t="proof"></div>
-    </div>
-    <div class="phone" aria-label="Exemplo de vídeo">
-      <div class="screen">
-        <span class="live">● VÍDEO</span>
-        <div class="santa">🎅</div>
-        <div class="caption" id="demoCap"></div>
-        <div class="bar"><i></i></div>
-      </div>
+<div class="wrap hero" id="exemplo">
+  <div>
+    <div class="kicker" data-t="kicker"></div>
+    <h1 data-t="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+    <ul class="checks">
+      <li>Fala o nome, a idade e o presente que a criança pediu</li>
+      <li>Mostra até 3 fotos da criança dentro do vídeo</li>
+      <li>Pronto em até 1 hora, direto no seu WhatsApp</li>
+      <li>Ligação com o Papai Noel, que já conhece a criança</li>
+    </ul>
+    <div class="ctas">
+      <a class="btn" href="#criar" data-t="cta"></a>
+      <span class="from">a partir de <b>R$ 24,90</b></span>
     </div>
   </div>
 
-  <section>
-    <div class="wrap">
-      <h2 class="sec-title">Pronto em 3 passos</h2>
-      <p class="sec-sub">Sem baixar nada da loja: o app abre no navegador e você pode instalar na tela inicial.</p>
-      <div class="steps">
-        <div class="step"><div class="n">1</div><h3>Digite o nome</h3><p>Diga quem vai receber, o parentesco e um detalhe especial (ex.: “passou de ano na escola”).</p></div>
-        <div class="step"><div class="n">2</div><h3>Papai Noel grava</h3><p>Em poucos minutos ele fala o nome da pessoa, olhando pra câmera, com a sua mensagem.</p></div>
-        <div class="step"><div class="n">3</div><h3>Mande no WhatsApp</h3><p>Baixe o vídeo ou envie o link direto pro grupo da família. Também serve pra Stories e Reels.</p></div>
+  <div class="player">
+    <div class="phone" id="phone">
+      <div class="scr">
+        <span class="badge">Vídeo de exemplo</span>
+        <div class="yr">2027</div>
+        <svg class="santa" viewBox="0 0 200 220" aria-hidden="true">
+          <defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient></defs>
+          <path d="M14 220c10-40 50-58 86-58s76 18 86 58z" fill="#c81d2e"/>
+          <path d="M14 220c10-40 50-58 86-58s76 18 86 58z" fill="url(#sh)" opacity=".35"/>
+          <path d="M44 82c4-44 36-70 74-66 22 2 40 16 50 36l-26 8c-6-8-14-12-24-12z" fill="#d7263d"/>
+          <circle cx="170" cy="58" r="12" fill="#fff"/>
+          <circle cx="100" cy="112" r="42" fill="#f4c7a6"/>
+          <path d="M52 112c0 58 22 98 48 98s48-40 48-98c-10 24-26 34-48 34s-38-10-48-34z" fill="#fff"/>
+          <path d="M52 112c0 58 22 98 48 98s48-40 48-98c-6 30-22 58-48 58s-42-28-48-58z" fill="#e9eef0"/>
+          <g class="eyes"><circle cx="84" cy="104" r="4.5" fill="#2b1a12"/><circle cx="116" cy="104" r="4.5" fill="#2b1a12"/></g>
+          <circle cx="74" cy="120" r="8" fill="#ee8f8f" opacity=".55"/><circle cx="126" cy="120" r="8" fill="#ee8f8f" opacity=".55"/>
+          <path d="M74 94q10-8 20-2M106 92q10-6 20 2" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <ellipse class="mouth" cx="100" cy="152" rx="9" ry="7" fill="#5a1b1b"/>
+          <path d="M100 140c-6-8-26-10-34 2 10 8 26 8 34-2zM100 140c6-8 26-10 34 2-10 8-26 8-34-2z" fill="#fff"/>
+          <circle cx="100" cy="125" r="8" fill="#e58a7a"/>
+          <rect x="34" y="72" width="132" height="24" rx="12" fill="#fff"/>
+          <rect x="34" y="84" width="132" height="12" rx="6" fill="#e3e9ec"/>
+        </svg>
+        <div class="polar" id="polar"><div class="ph" id="polPh">Foto da criança</div><small id="polName"></small></div>
+        <div class="shade"></div>
+        <div class="sub" id="sub"></div>
+        <div class="bar"><i id="prog"></i></div>
+        <button class="play" id="play" aria-label="Assistir ao vídeo de exemplo"><span><svg width="30" height="30" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button>
       </div>
     </div>
-  </section>
+    <p class="note">Prévia ilustrada. Ela muda quando você preenche o formulário abaixo.</p>
+  </div>
+</div>
 
-  <section id="criar">
-    <div class="wrap">
-      <h2 class="sec-title" data-t="buildTitle"></h2>
-      <p class="sec-sub">Veja o roteiro mudando enquanto você preenche. A prévia é grátis.</p>
-      <div class="builder">
-        <form class="panel" id="form" autocomplete="off">
-          <label for="nome">Nome de quem vai receber</label>
-          <input id="nome" maxlength="30" placeholder="Ex.: Maria Clara" value="Maria Clara">
-          <div class="hint">Use o nome do jeito que se fala, inclusive apelidos.</div>
+<section>
+  <div class="wrap">
+    <h2 class="h2">Como funciona</h2>
+    <p class="lede">Abre no navegador do celular, sem baixar app da loja. Leva uns 2 minutos.</p>
+    <div class="steps">
+      <div class="card step"><div class="n">1</div><h3>Conte sobre a criança</h3><p>Nome, idade, o presente que ela pediu, um elogio e até 3 fotos.</p></div>
+      <div class="card step"><div class="n">2</div><h3>Pague no Pix</h3><p>Confirmação na hora. Também aceitamos cartão.</p></div>
+      <div class="card step"><div class="n">3</div><h3>Receba no WhatsApp</h3><p>O vídeo chega em até 1 hora. A ligação acontece no dia e horário que você marcar.</p></div>
+    </div>
+  </div>
+</section>
 
-          <label>Quem é essa pessoa pra você?</label>
-          <div class="chips" data-group="rel">
-            <button type="button" data-v="filho" aria-pressed="true">Criança</button>
-            <button type="button" data-v="mae" aria-pressed="false">Mãe / Pai</button>
-            <button type="button" data-v="avo" aria-pressed="false">Avós</button>
-            <button type="button" data-v="amor" aria-pressed="false">Amor</button>
-            <button type="button" data-v="familia" aria-pressed="false">Família toda</button>
-            <button type="button" data-v="equipe" aria-pressed="false">Clientes / Equipe</button>
-          </div>
+<section id="precos">
+  <div class="wrap">
+    <h2 class="h2">Preço de presente, não de shopping</h2>
+    <p class="lede">Pagamento único. Sem mensalidade e sem cadastro complicado.</p>
+    <div class="prods" id="prods"></div>
+    <div class="extras">
+      <span><b>Irmãos no mesmo vídeo:</b> +R$ 9,90</span>
+      <span><b>Entrega expressa (15 min):</b> +R$ 4,90</span>
+      <span><b>Garantia:</b> refazemos ou devolvemos em até 7 dias</span>
+    </div>
+  </div>
+</section>
 
-          <label>Tom da mensagem</label>
-          <div class="chips" data-group="tom">
-            <button type="button" data-v="emocao" aria-pressed="true">Emocionante</button>
-            <button type="button" data-v="divertido" aria-pressed="false">Divertido</button>
-            <button type="button" data-v="fe" aria-pressed="false">Com fé</button>
-          </div>
+<section>
+  <div class="wrap" style="max-width:820px">
+    <h2 class="h2">Compare com o mercado</h2>
+    <p class="lede">A mesma emoção pela metade do preço, e com Ano Novo incluído.</p>
+    <table class="cmp">
+      <thead><tr><th>O que você leva</th><th class="n">Outros sites</th><th class="n">Mensagem Feliz</th></tr></thead>
+      <tbody id="cmp"></tbody>
+    </table>
+    <p class="src">Referência: preços públicos de um site concorrente em dezembro de 2026.</p>
+  </div>
+</section>
 
-          <label for="detalhe">Um detalhe especial (opcional)</label>
-          <textarea id="detalhe" maxlength="90" placeholder="Ex.: se comportou muito bem e ajudou a mamãe">se comportou muito bem este ano</textarea>
-
-          <label for="de">Quem está enviando</label>
-          <input id="de" maxlength="30" placeholder="Ex.: Vovó Lúcia" value="Mamãe e Papai">
-        </form>
-
-        <div class="panel">
-          <h3 style="font-size:18px;margin-bottom:12px;color:var(--muted)">🎬 Roteiro do Papai Noel</h3>
-          <div class="script" id="script"></div>
-          <div class="meta"><span id="dur"></span><span>Vertical 9:16 · HD</span></div>
-          <button class="cta" id="gerar" type="button">Gerar meu vídeo 🎁</button>
+<section id="criar">
+  <div class="wrap">
+    <h2 class="h2" data-t="build"></h2>
+    <p class="lede">Veja o roteiro e a prévia mudando enquanto você preenche. A prévia é grátis.</p>
+    <div class="builder">
+      <form class="card" id="form" autocomplete="off">
+        <div class="row">
+          <div><label for="nome">Nome da criança</label><input id="nome" maxlength="30" value="Maria Clara"></div>
+          <div><label for="idade">Idade</label><input id="idade" type="number" min="1" max="99" inputmode="numeric" value="6"></div>
         </div>
+        <label for="presente">Presente que pediu ao Papai Noel</label>
+        <input id="presente" maxlength="50" value="uma bicicleta rosa">
+
+        <label for="elogio">Um elogio ou conquista do ano</label>
+        <textarea id="elogio" maxlength="90">aprendeu a ler sozinha</textarea>
+
+        <label>Fotos (até 3)</label>
+        <div class="photos" id="photos"></div>
+        <input type="file" id="file" accept="image/*" hidden>
+        <div class="hint">As fotos aparecem dentro do vídeo. Nesta prévia elas ficam só no seu aparelho.</div>
+
+        <label>Tom da mensagem</label>
+        <div class="chips" data-group="tom">
+          <button type="button" data-v="emocao" aria-pressed="true">Emocionante</button>
+          <button type="button" data-v="divertido" aria-pressed="false">Divertido</button>
+          <button type="button" data-v="fe" aria-pressed="false">Com fé</button>
+        </div>
+
+        <label for="de">Quem está enviando</label>
+        <input id="de" maxlength="30" value="Mamãe e Papai">
+      </form>
+
+      <div class="side card">
+        <h3 style="font-size:18px;margin-bottom:10px;color:var(--muted)">Roteiro do Papai Noel</h3>
+        <div class="script" id="script"></div>
+        <div class="meta"><span id="dur"></span><span>Vertical 9:16, HD</span><span id="nfotos"></span></div>
+        <button class="btn ghost" type="button" id="ver" style="margin-bottom:10px">Ver prévia no vídeo</button>
+        <a class="btn" href="#precos">Escolher pacote</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="planos">
-    <div class="wrap">
-      <h2 class="sec-title">Escolha seu pacote</h2>
-      <p class="sec-sub">Pagamento único por Pix ou cartão. Sem mensalidade escondida. Vale para Natal e Ano Novo.</p>
-      <div class="plans">
-        <div class="plan">
-          <h3>1 vídeo</h3>
-          <div class="price">R$ 19,90</div>
-          <ul><li>1 vídeo personalizado</li><li>Download em HD</li><li>Link pra compartilhar</li></ul>
-          <button class="cta ghost" data-plan="1 vídeo — R$ 19,90">Escolher</button>
-        </div>
-        <div class="plan best">
-          <h3>Família</h3>
-          <div class="price">R$ 39,90</div>
-          <ul><li>5 vídeos (um pra cada um)</li><li>Natal + Ano Novo</li><li>Sem marca d'água</li><li>Pronto em prioridade</li></ul>
-          <button class="cta" data-plan="Família — R$ 39,90">Quero o Família</button>
-        </div>
-        <div class="plan">
-          <h3>Passe Temporada</h3>
-          <div class="price">R$ 59,90 <small>até 06/jan</small></div>
-          <ul><li>Vídeos ilimitados*</li><li>Clientes e equipe da empresa</li><li>Logo da sua marca</li></ul>
-          <button class="cta ghost" data-plan="Passe Temporada — R$ 59,90">Escolher</button>
-        </div>
-      </div>
-      <p class="hint" style="text-align:center;margin-top:14px">*Uso justo: até 30 vídeos por conta na temporada.</p>
+<section id="ligacao">
+  <div class="wrap call">
+    <div>
+      <h2 class="h2" style="text-align:left">A ligação que a criança não vai esquecer</h2>
+      <p class="lede" style="text-align:left;margin-left:0">Em até 5 minutos de conversa, o Papai Noel chama a criança pelo nome, pergunta como foi o ano e confirma o pedido de presente. Ela fala e ele responde na hora.</p>
+      <ul class="safe">
+        <li>Ele nunca pede endereço, telefone ou dados pessoais</li>
+        <li>Ele nunca promete o presente: diz que vai “ver com os duendes”</li>
+        <li>Só começa pelo celular de um adulto e termina sozinha no tempo combinado</li>
+      </ul>
     </div>
-  </section>
+    <div class="card bubbles" aria-label="Exemplo de conversa">
+      <div class="bub s"><i>Papai Noel</i>Ho, ho, ho! É a <span class="kn"></span> que está falando?</div>
+      <div class="bub k"><i>Criança</i>Sou eu! Você é o Papai Noel de verdade?</div>
+      <div class="bub s"><i>Papai Noel</i>Em carne, osso e barba! Fiquei sabendo que você <span class="ke"></span>. Que orgulho!</div>
+      <div class="bub k"><i>Criança</i>Você vai trazer o meu presente?</div>
+      <div class="bub s"><i>Papai Noel</i>Vou conversar com os duendes da oficina. Continue se comportando, combinado?</div>
+    </div>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap" style="max-width:760px">
-      <h2 class="sec-title">Perguntas frequentes</h2>
-      <p class="sec-sub"></p>
-      <details><summary>Como faço um vídeo do Papai Noel com o nome da pessoa?</summary><p>Escolha Natal ou Ano Novo, digite o nome, o parentesco e o tom. O Papai Noel grava falando o nome e você envia pelo WhatsApp.</p></details>
-      <details><summary>Quanto tempo demora?</summary><p>Em média de 2 a 5 minutos. Na véspera de Natal pode levar um pouco mais. Quem tem o pacote Família passa na frente.</p></details>
-      <details><summary>Preciso baixar aplicativo?</summary><p>Não. O Mensagem Feliz abre direto no navegador. Se quiser, toque em “Adicionar à tela inicial” e ele vira um app no seu celular.</p></details>
-      <details><summary>Posso usar para minha empresa?</summary><p>Sim. O Passe Temporada permite mensagens para clientes e equipe, com o logo da sua marca no final do vídeo.</p></details>
-    </div>
-  </section>
+<section id="duvidas">
+  <div class="wrap" style="max-width:780px">
+    <h2 class="h2" style="margin-bottom:28px">Dúvidas</h2>
+    <details><summary>Em quanto tempo recebo o vídeo?</summary><p>Em até 1 hora depois do Pix. Com entrega expressa, em até 15 minutos. Na véspera de Natal pode levar um pouco mais.</p></details>
+    <details><summary>O Papai Noel é um ator?</summary><p>Não. O vídeo e a voz são feitos com inteligência artificial, por isso ficam prontos rápido e custam menos. Ele fala o nome da criança com a pronúncia certa.</p></details>
+    <details><summary>Serve para Ano Novo também?</summary><p>Sim. O Papai Noel deseja Feliz Ano Novo para a família. O combo já inclui os dois vídeos.</p></details>
+    <details><summary>O que acontece com as fotos?</summary><p>Elas são usadas só para montar o seu vídeo e são apagadas em até 60 dias. Nunca usamos fotos de clientes em anúncios sem autorização.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Em até 7 dias a gente refaz o vídeo ou devolve o dinheiro, você escolhe.</p></details>
+    <details><summary>Posso mandar para clientes da minha empresa?</summary><p>Sim. Fale com a gente para pacotes com o logo da sua marca.</p></details>
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">© 2026 Mensagem Feliz · mensagemfeliz.com · Protótipo — os vídeos e o pagamento ainda não estão ligados.</div>
-</footer>
-
-<div class="sticky"><a class="cta" href="#criar"><span data-t="cta"></span> 🎅</a></div>
-
-<dialog id="dlg">
-  <h3 id="dlgT"></h3>
-  <p id="dlgP"></p>
-  <button class="cta" onclick="this.closest('dialog').close()">Entendi</button>
-</dialog>
+<footer><div class="wrap">© 2026 Mensagem Feliz · mensagemfeliz.com<br>Protótipo: pagamento, vídeos e ligações ainda não estão ligados.</div></footer>
+<div class="sticky"><a class="btn" href="#criar" data-t="cta"></a></div>
+<dialog id="dlg"><h3 id="dlgT"></h3><p id="dlgP"></p><button class="btn" id="dlgOk">Entendi</button></dialog>
 
 <script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+
 const T = {
+  natal:{kicker:'Natal 2026', h1:'O Papai Noel vai chamar seu filho pelo nome', lead:'Um vídeo do Papai Noel com o nome, as fotos e o presente que a criança pediu. E, se quiser, uma ligação com ele.', cta:'Criar vídeo de Natal', build:'Monte o vídeo de Natal'},
+  ano:{kicker:'Réveillon 2027', h1:'O Papai Noel deseja Feliz Ano Novo para a sua família', lead:'Antes de sair de férias, ele grava uma mensagem de Ano Novo com o nome e as fotos de quem você ama.', cta:'Criar vídeo de Ano Novo', build:'Monte o vídeo de Ano Novo'}
+};
+const PRODS = [
+  {id:'video', nome:'Vídeo do Papai Noel', desc:'O clássico, pronto em até 1 hora', preco:24.90, de:49.90, itens:['Nome, idade e presente falados','Até 3 fotos no vídeo','Natal ou Ano Novo','Download em HD + link para o WhatsApp']},
+  {id:'combo', nome:'Combo Mágico', desc:'Vídeo de Natal + vídeo de Ano Novo + ligação', preco:39.90, de:99.80, best:true, itens:['Tudo do vídeo, nas duas datas','Ligação de até 5 minutos','O Papai Noel já sabe o nome e o presente','Entrega expressa incluída']},
+  {id:'ligacao', nome:'Ligação do Papai Noel', desc:'Conversa ao vivo, por voz', preco:19.90, de:null, itens:['Até 5 minutos de conversa','Você escolhe o dia e o horário','Ele chama a criança pelo nome','Seguro para crianças']}
+];
+const CMP = [
+  ['1 vídeo personalizado', 'R$ 49,90', 'R$ 24,90'],
+  ['Irmãos no mesmo vídeo', 'R$ 59,90', 'R$ 34,80'],
+  ['Entrega expressa', '+R$ 9,90', '+R$ 4,90'],
+  ['Vídeo de Ano Novo', 'não oferece', 'no combo'],
+  ['Ligação com o Papai Noel', 'não oferece', 'no combo']
+];
+
+$('prods').innerHTML = PRODS.map(p => `
+  <div class="card prod${p.best ? ' best' : ''}">
+    ${p.best ? '<span class="flag">Mais escolhido</span>' : ''}
+    <h3>${p.nome}</h3><p class="desc">${p.desc}</p>
+    <div class="price"><b>${brl(p.preco)}</b>${p.de ? `<s>${brl(p.de)}</s>` : ''}</div>
+    <div class="save">${p.de ? 'Economia de ' + brl(p.de - p.preco) : '&nbsp;'}</div>
+    <ul>${p.itens.map(i => `<li>${i}</li>`).join('')}</ul>
+    <button class="btn${p.best ? '' : ' ghost'}" data-buy="${p.id}">${p.best ? 'Quero o combo' : 'Escolher'}</button>
+  </div>`).join('');
+$('cmp').innerHTML = CMP.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n us">${r[2]}</td></tr>`).join('');
+
+const st = {occ:'natal', tom:'emocao', fotos:[]};
+const F = {
   natal:{
-    tag:'Natal 2026 · vídeos personalizados',
-    h1:'O Papai Noel vai falar <em>o nome</em> de quem você ama',
-    sub:'Um vídeo de Feliz Natal feito pra sua família, pronto em minutos e do jeito certo pra mandar no WhatsApp.',
-    cta:'Criar vídeo de Natal', proof:'🎁 Prévia grátis · pronto em minutos · Pix ou cartão',
-    buildTitle:'Monte sua mensagem de Natal'
+    abre:{emocao:'Ho, ho, ho! Olá, {N}!', divertido:'Ho, ho, ho! Ei, {N}, sou eu mesmo, o Papai Noel!', fe:'Ho, ho, ho! Que a paz esteja com você, {N}!'},
+    meio:'Aqui do Polo Norte eu soube que você já tem {I} e que {E}. Os duendes estão muito orgulhosos!',
+    pres:'E eu recebi o seu pedido: {P}. Vou conversar com os duendes da oficina, viu?',
+    fim:{emocao:'Feliz Natal, {N}! Com carinho, {S}.', divertido:'Agora vai dormir cedo, hein? Feliz Natal, {N}! Um beijo de {S}.', fe:'Que o menino Jesus ilumine a sua casa. Feliz Natal, {N}! Com amor, {S}.'}
   },
   ano:{
-    tag:'Réveillon 2027 · vídeos personalizados',
-    h1:'Comece 2027 com uma mensagem <em>só sua</em>',
-    sub:'O Papai Noel deseja Feliz Ano Novo chamando cada pessoa pelo nome. Perfeito pra família, amigos e clientes.',
-    cta:'Criar vídeo de Ano Novo', proof:'🎁 Prévia grátis · pronto em minutos · Pix ou cartão',
-    buildTitle:'Monte sua mensagem de Ano Novo'
+    abre:{emocao:'Ho, ho, ho! Olá, {N}!', divertido:'Ho, ho, ho! {N}, o Papai Noel ainda não saiu de férias!', fe:'Ho, ho, ho! Que Deus abençoe o seu ano novo, {N}!'},
+    meio:'Você já tem {I} e em 2026 {E}. Que ano incrível!',
+    pres:'Espero que tenha gostado do presente! Em 2027 quero ver você ainda mais feliz.',
+    fim:{emocao:'Feliz Ano Novo, {N}! Com carinho, {S}.', divertido:'Na virada, pule sete ondinhas por mim! Feliz 2027, {N}! Abraço de {S}.', fe:'Que Deus guie cada passo seu em 2027. Feliz Ano Novo, {N}! Com amor, {S}.'}
   }
 };
-
-const abre = {
-  natal:{ emocao:'Ho, ho, ho! Olá, {N}!', divertido:'Ho, ho, ho! Ei, {N}, sou eu mesmo, o Papai Noel!', fe:'Ho, ho, ho! Que a paz esteja com você, {N}!' },
-  ano:{ emocao:'Ho, ho, ho! Olá, {N}!', divertido:'Ho, ho, ho! {N}, o Papai Noel ainda não foi de férias!', fe:'Ho, ho, ho! Que Deus abençoe o seu novo ano, {N}!' }
-};
-const meio = {
-  filho:{ natal:'Aqui do Polo Norte eu fiquei sabendo que você {D}. Os duendes e eu estamos muito orgulhosos!', ano:'Eu vi tudo o que você fez em 2026 e sei que você {D}. Que orgulho!' },
-  mae:{ natal:'Sabe quem me contou de você? Foi a sua família. Eles disseram que você {D}, e que este Natal só é especial por sua causa.', ano:'Sua família me contou que você {D}. 2027 vai ser seu ano!' },
-  avo:{ natal:'Seus netos me escreveram uma cartinha dizendo que você {D}. Você é o maior presente dessa família!', ano:'Seus netos me disseram que você {D}. Que 2027 traga saúde e muitos abraços!' },
-  amor:{ natal:'Alguém que te ama muito me pediu pra te dizer que você {D}. Esse amor é o melhor presente do Natal.', ano:'Alguém que te ama muito me contou que você {D}. Que 2027 seja de vocês dois!' },
-  familia:{ natal:'Que bom ver essa família reunida! Me contaram que vocês {D}.', ano:'Que família linda! Me contaram que vocês {D}. Que 2027 una vocês ainda mais!' },
-  equipe:{ natal:'Passei aqui pra agradecer: você {D}, e isso fez toda a diferença neste ano.', ano:'Obrigado por estar com a gente em 2026. Você {D}, e 2027 vai ser ainda melhor juntos!' }
-};
-const fecho = {
-  natal:{ emocao:'Feliz Natal, {N}! Com carinho, {S}.', divertido:'Agora vai dormir cedo, hein? Feliz Natal, {N}! Um beijo de {S}.', fe:'Que o menino Jesus ilumine seu lar. Feliz Natal! Com amor, {S}.' },
-  ano:{ emocao:'Feliz Ano Novo, {N}! Com carinho, {S}.', divertido:'E na virada, pula as sete ondas por mim! Feliz 2027, {N}! Abraço de {S}.', fe:'Que Deus guie cada passo seu em 2027. Feliz Ano Novo! Com amor, {S}.' }
-};
-const detPadrao = { filho:'se comportou muito bem este ano', mae:'cuida de todo mundo com muito amor', avo:'tem o abraço mais gostoso do mundo', amor:'deixa a vida mais leve', familia:'são muito unidos', equipe:'deu o seu melhor' };
-
-const st = { occ:'natal', rel:'filho', tom:'emocao' };
-const $ = id => document.getElementById(id);
-const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-function roteiro(){
-  const N = esc($('nome').value.trim() || 'você');
-  const S = esc($('de').value.trim() || 'quem te ama');
-  const D = esc($('detalhe').value.trim().replace(/\.$/,'') || detPadrao[st.rel]);
-  const m = s => s.replaceAll('{N}', `<mark>${N}</mark>`).replaceAll('{S}', `<mark>${S}</mark>`).replaceAll('{D}', D);
-  return [abre[st.occ][st.tom], meio[st.rel][st.occ], fecho[st.occ][st.tom]].map(m).join('\n\n');
+const val = id => $(id).value.trim();
+const elogio = () => val('elogio').replace(/\.$/, '') || 'se comportou muito bem';
+function linhas(){
+  const N = esc(val('nome') || 'você'), S = esc(val('de') || 'quem te ama');
+  const n = parseInt($('idade').value, 10);
+  const I = n > 0 ? `${n} ${n === 1 ? 'aninho' : 'anos'}` : 'crescido bastante';
+  const E = esc(elogio()), P = esc(val('presente') || 'uma surpresa');
+  const f = F[st.occ];
+  const m = s => s.replaceAll('{N}', `<mark>${N}</mark>`).replaceAll('{S}', `<mark>${S}</mark>`).replaceAll('{I}', `<mark>${I}</mark>`).replaceAll('{E}', E).replaceAll('{P}', `<mark>${P}</mark>`);
+  return [f.abre[st.tom], f.meio, f.pres, f.fim[st.tom]].map(m);
 }
 function render(){
-  const html = roteiro();
-  $('script').innerHTML = html;
+  const L = linhas();
+  $('script').innerHTML = L.join('\n\n');
   const words = $('script').textContent.split(/\s+/).length;
-  $('dur').textContent = `⏱ ~${Math.max(15, Math.round(words / 2.3))} segundos`;
-  $('demoCap').innerHTML = html.split('\n\n')[0];
+  $('dur').textContent = `Cerca de ${Math.round(words / 2.3)} segundos`;
+  $('nfotos').textContent = st.fotos.length ? `${st.fotos.length} foto${st.fotos.length > 1 ? 's' : ''}` : 'Sem fotos';
+  $('polName').textContent = val('nome').split(' ')[0];
+  $('polPh').style.backgroundImage = st.fotos[0] ? `url(${st.fotos[0]})` : '';
+  $('polPh').textContent = st.fotos[0] ? '' : 'Foto da criança';
+  document.querySelectorAll('.kn').forEach(e => e.textContent = val('nome') || 'Maria Clara');
+  document.querySelectorAll('.ke').forEach(e => e.textContent = elogio());
+  if (!playing) $('sub').innerHTML = L[0];
 }
+
+let playing = false, timer = 0;
+function play(){
+  stop();
+  const L = linhas(), per = 3200, total = L.length * per, t0 = performance.now();
+  playing = true; $('phone').classList.add('playing', 'talk');
+  const tick = now => {
+    const t = now - t0;
+    if (t >= total){ stop(); return; }
+    const i = Math.floor(t / per);
+    $('sub').innerHTML = L[i];
+    $('polar').classList.toggle('on', i === 1 || i === 2);
+    $('phone').classList.toggle('talk', (t % per) < per - 500);
+    $('prog').style.width = (t / total * 100) + '%';
+    timer = requestAnimationFrame(tick);
+  };
+  timer = requestAnimationFrame(tick);
+}
+function stop(){
+  cancelAnimationFrame(timer); playing = false;
+  $('phone').classList.remove('playing', 'talk'); $('polar').classList.remove('on');
+  $('prog').style.width = '0'; render();
+}
+$('play').onclick = play;
+$('ver').onclick = () => { $('exemplo').scrollIntoView({behavior:'smooth'}); setTimeout(play, 600); };
+
+function fotos(){
+  const slots = st.fotos.map((src, i) => `<div class="slot has" style="background-image:url(${src})"><button type="button" data-rm="${i}" aria-label="Remover foto">×</button></div>`);
+  if (st.fotos.length < 3) slots.push('<button type="button" class="slot" id="add">+ Foto</button>');
+  $('photos').innerHTML = slots.join('');
+  render();
+}
+$('photos').addEventListener('click', e => {
+  const rm = e.target.closest('[data-rm]');
+  if (rm){ st.fotos.splice(+rm.dataset.rm, 1); fotos(); return; }
+  if (e.target.closest('#add')) $('file').click();
+});
+$('file').addEventListener('change', () => {
+  const f = $('file').files[0]; if (!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    const c = document.createElement('canvas'), s = 400, k = Math.max(s / img.width, s / img.height);
+    c.width = c.height = s;
+    c.getContext('2d').drawImage(img, (s - img.width * k) / 2, (s - img.height * k) / 2, img.width * k, img.height * k);
+    st.fotos.push(c.toDataURL('image/jpeg', .85)); URL.revokeObjectURL(url); $('file').value = ''; fotos();
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); $('file').value = ''; };
+  img.src = url;
+});
+
 function setOcc(o){
-  st.occ = o;
+  st.occ = o; stop();
   document.body.classList.toggle('ano', o === 'ano');
+  document.querySelector('meta[name=theme-color]').content = o === 'ano' ? '#0b1230' : '#0b2a1f';
   document.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.occ === o));
-  document.querySelectorAll('[data-t]').forEach(el => el.innerHTML = T[o][el.dataset.t]);
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = T[o][el.dataset.t]);
   history.replaceState(null, '', o === 'ano' ? '#ano-novo' : '#natal');
   render();
 }
-
 document.querySelectorAll('.switch button').forEach(b => b.onclick = () => setOcc(b.dataset.occ));
 document.querySelectorAll('.chips').forEach(g => g.addEventListener('click', e => {
-  const b = e.target.closest('button'); if(!b) return;
+  const b = e.target.closest('button'); if (!b) return;
   g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   st[g.dataset.group] = b.dataset.v; render();
 }));
 $('form').addEventListener('input', render);
+$('form').addEventListener('submit', e => e.preventDefault());
 
-function aviso(t, p){ $('dlgT').textContent = t; $('dlgP').textContent = p; $('dlg').showModal(); }
-$('gerar').onclick = () => document.getElementById('planos').scrollIntoView();
-document.querySelectorAll('[data-plan]').forEach(b => b.onclick = () =>
-  aviso('Quase lá! 🎁', `Você escolheu: ${b.dataset.plan}. Este é um protótipo: o pagamento (Pix/cartão) e a geração do vídeo serão ligados na próxima etapa.`));
+const dlg = $('dlg');
+$('dlgOk').onclick = () => dlg.close();
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-buy]'); if (!b) return;
+  const p = PRODS.find(x => x.id === b.dataset.buy);
+  $('dlgT').textContent = `${p.nome}: ${brl(p.preco)}`;
+  $('dlgP').textContent = 'Este é um protótipo. O próximo passo é ligar o Pix e a geração do vídeo. Por enquanto, nenhum pagamento é feito.';
+  dlg.showModal();
+});
 
-setOcc(location.hash.includes('ano') ? 'ano' : 'natal');
+fotos();
+setOcc(location.hash === '#ano-novo' ? 'ano' : 'natal');
 
-/* neve no Natal, brilhos no Ano Novo */
 const cv = $('fx'), cx = cv.getContext('2d');
 let P = [];
-function size(){ cv.width = innerWidth; cv.height = innerHeight; P = Array.from({length: Math.min(90, innerWidth/12)}, () => ({x:Math.random()*cv.width, y:Math.random()*cv.height, r:Math.random()*2.4+.6, s:Math.random()*.6+.3, h:Math.random()*360})); }
-function loop(){
-  cx.clearRect(0,0,cv.width,cv.height);
-  for(const p of P){
-    p.y += p.s; p.x += Math.sin(p.y/40)*.3;
-    if(p.y > cv.height){ p.y = -5; p.x = Math.random()*cv.width; }
-    cx.fillStyle = st.occ === 'natal' ? 'rgba(255,255,255,.7)' : `hsla(${p.h},90%,70%,.8)`;
+const size = () => { cv.width = innerWidth; cv.height = innerHeight; P = Array.from({length: Math.min(80, innerWidth / 14)}, () => ({x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 2.4 + .6, s: Math.random() * .6 + .3, h: Math.random() * 360})); };
+const loop = () => {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  for (const p of P){
+    p.y += p.s; p.x += Math.sin(p.y / 40) * .3;
+    if (p.y > cv.height){ p.y = -5; p.x = Math.random() * cv.width; }
+    cx.fillStyle = st.occ === 'natal' ? 'rgba(255,255,255,.65)' : `hsla(${p.h},90%,70%,.8)`;
     cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill();
   }
   requestAnimationFrame(loop);
+};
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches){ addEventListener('resize', size); size(); loop(); }
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ addEventListener('resize', size); size(); loop(); }
-
-if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
